@@ -112,6 +112,8 @@ extern dec prefixName(target: Namespace|Union|UnionVariant, prefix?: valueof str
 
 /**
  * Define a data example.
+ * Write it qualified, `@Ebus.example`: the TypeSpec compiler has a built-in `@example` decorator,
+ * so the plain name is ambiguous where the `Ebus` namespace is used.
  * @param desc a text describing the example.
  * @param q the query part of the message, i.e. pb, sb, and dd bytes sent to the target.
  * @param a the answer part of the message, i.e. dd bytes received from the target.

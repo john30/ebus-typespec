@@ -2,7 +2,7 @@ import {type Model, type Namespace} from "@typespec/compiler";
 import {expectDiagnostics, type BasicTestRunner} from "@typespec/compiler/testing";
 import {deepEqual, strictEqual} from "node:assert";
 import {beforeEach, describe, it} from "node:test";
-import {getChain, getId, getQq, getZz} from "../src/decorators.js";
+import {getChain, getExamples, getId, getQq, getZz} from "../src/decorators.js";
 import {createEbusTestRunner} from "./test-host.js";
 
 describe("decorators", () => {
@@ -126,6 +126,19 @@ describe("decorators", () => {
           code: "ebus/invalid-length",
           message: `Invalid @chain length 1.`,
         },
+      ]);
+    });
+  });
+
+  describe("@example", () => {
+    it("set examples on model, query and answer parsed", async () => {
+      const { Test } = (await runner.compile(
+        `@id(1,2,3) @Ebus.example("first", "b5090329", "0102") @Ebus.example("second", "b509032a") @test model Test {}`
+      )) as { Test: Model };
+      // decorators apply from the one nearest to the model outwards
+      deepEqual(getExamples(runner.program, Test), [
+        {desc: "second", q: [0xb5, 0x09, 0x03, 0x2a], a: undefined},
+        {desc: "first", q: [0xb5, 0x09, 0x03, 0x29], a: [0x01, 0x02]},
       ]);
     });
   });
