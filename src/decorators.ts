@@ -580,7 +580,7 @@ export function $example(context: DecoratorContext, target: Model, desc: string,
   }
   if (qn && qn !== null) {
     const current = context.program.stateMap(StateKeys.example).get(target) || [];
-    context.program.stateMap(StateKeys.example).set(target, [...current, {desc, q: qn, a}]);
+    context.program.stateMap(StateKeys.example).set(target, [...current, {desc, q: qn, a: an ?? undefined}]);
   }
 }
 
@@ -591,9 +591,15 @@ export function $example(context: DecoratorContext, target: Model, desc: string,
  * @param target Decorator target.
  * @returns value if provided on the given target or undefined.
  */
-export function geExamples(program: Program, target: Model): {desc: string, q: number[], a?: number[]}[] {
+export function getExamples(program: Program, target: Model): {desc: string, q: number[], a?: number[]}[] {
   return program.stateMap(StateKeys.example).get(target);
 }
+
+/**
+ * Former name of {@link getExamples}.
+ * @deprecated use getExamples.
+ */
+export const geExamples = getExamples;
 
 
 /**
